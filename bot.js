@@ -1,0 +1,10 @@
+require("dotenv").config();
+const {Telegraf,Markup}=require("telegraf");
+if(!process.env.BOT_TOKEN||!process.env.MINI_APP_URL)throw new Error("Set BOT_TOKEN and MINI_APP_URL in .env");
+const bot=new Telegraf(process.env.BOT_TOKEN);
+const open=()=>Markup.inlineKeyboard([Markup.button.webApp("🚀 Open NEXUS V2",process.env.MINI_APP_URL)]);
+bot.start(ctx=>ctx.reply("Welcome to NEXUS V2.\nYour CS2 virtual league starts here.",open()));
+bot.command("league",ctx=>ctx.reply("NEXUS V2 | CS2 Virtual League",open()));
+bot.help(ctx=>ctx.reply("/start - open Mini App\n/league - open league\n/help - help",open()));
+bot.launch().then(()=>console.log("NEXUS V2 Telegram bot online"));
+process.once("SIGINT",()=>bot.stop("SIGINT"));process.once("SIGTERM",()=>bot.stop("SIGTERM"));
